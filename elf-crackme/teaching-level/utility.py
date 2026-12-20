@@ -24,12 +24,6 @@ def patch():
     except Exception as e:
         print("[-] An error occurred:", e)
 
-        print("Done!")
-    except FileNotFoundError:
-        print("[-] open failed")
-    except Exception as e:
-        print("Error occurs", e)
-
 
 if __name__ == "__main__":
     print("###")
