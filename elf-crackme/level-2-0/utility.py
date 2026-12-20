@@ -16,7 +16,6 @@ def md5_check(hex_string):
     binary_data = binascii.unhexlify(hex_string)
     md5_result = calculate_md5(binary_data)
     return md5_result
-    print("MD5 Hash:", md5_result)
 
 
 def patch():
@@ -32,12 +31,14 @@ def patch():
                 "[+] Please enter the new data in seperate bytes (in hexadecimal, e.g., 01 be ef): "
             )
 
-            if position == 0x1328:
-                print("[-] Can not modify this the value of this positon!")
+            data = bytes.fromhex(new_data)
+
+            if position <= 0x1328 < position + len(data):
+                print("[-] Cannot modify the value of this position!")
                 return
 
             file.seek(position)
-            file.write(bytes.fromhex(new_data))
+            file.write(data)
 
         print("[+] Modification completed!")
     except FileNotFoundError:
